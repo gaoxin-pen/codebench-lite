@@ -7,7 +7,8 @@ def parse_amount(text):
     """Convert a decimal string such as "12.5" to integer cents (1250).
 
     The conversion is exact: "0.29" is 29 cents, "-1.25" is -125, "3" is 300.
-    At most two decimal places are allowed. Anything else (not a number, or
+    Surrounding whitespace is ignored (" 2.10 " is 210). At most two decimal
+    places are allowed. Anything else (empty, not a number, "nan"/"inf", or
     more than two decimals) raises ValueError.
     """
     return int(float(text) * 100)

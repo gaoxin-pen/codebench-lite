@@ -11,4 +11,4 @@ The `doc` package has a `Document` holding text, edited with `insert`, `delete` 
 
 **History limit.** `Document(text="", max_history=None)`: with an `int >= 1` (bool is not accepted) only the most recent `max_history` undo steps are kept; older ones are forgotten when a step is completed (a group counts as one step, completed at its outermost `end_group()`). Any other value except `None` raises `ValueError`. `None` means unlimited.
 
-Positions and validation (`PositionError`) are unchanged: `insert(pos, text)` needs `0 <= pos <= len(text)`, `delete(start, end)` needs `0 <= start <= end <= len(text)`.
+Positions and validation (`PositionError`) are unchanged: `insert(pos, text)` needs `0 <= pos <= len(doc.text)`, `delete(start, end)` needs `0 <= start <= end <= len(doc.text)`, where `doc.text` is the current text of the document.

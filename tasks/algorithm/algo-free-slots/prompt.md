@@ -7,6 +7,6 @@ Details:
 - Busy intervals that touch (`end` of one equals `start` of another) leave no gap between them.
 - Busy intervals are clipped to the day. A zero-length interval (`start == end`) has no effect.
 - If `day_start >= day_end` the result is `[]`. If `busy` is empty (or all entries empty) the whole day is one window, if it is long enough.
-- Raise `ValueError` if `min_len < 1` or any interval has `start > end`.
+- Raise `ValueError` if `min_len < 1` or any interval has `start > end`. These checks apply to every interval given (even ones outside the day) and take precedence over the empty-day rule, so `common_free([[(5, 1)]], 100, 100, 1)` raises.
 
 Example: `common_free([[(540, 600)], [(570, 650)]], 540, 780, 30)` -> `[(650, 780)]`.
