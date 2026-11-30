@@ -1,0 +1,8 @@
+{
+  "id": "feature-permissions-roles",
+  "category": "feature",
+  "difficulty": "medium",
+  "title": "Role inheritance, deny rules and wildcards in a permission model",
+  "editable": ["perm/policy.py", "perm/matching.py", "perm/errors.py"],
+  "timeout_s": 10
+}

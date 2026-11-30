@@ -1,0 +1,8 @@
+{
+  "id": "feature-config-interpolation",
+  "category": "feature",
+  "difficulty": "medium",
+  "title": "Add ${name} interpolation to the config parser",
+  "editable": ["config/parser.py", "config/errors.py"],
+  "timeout_s": 10
+}

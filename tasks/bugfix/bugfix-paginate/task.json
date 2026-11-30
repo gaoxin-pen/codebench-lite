@@ -1,0 +1,10 @@
+{
+  "id": "bugfix-paginate",
+  "category": "bugfix",
+  "difficulty": "easy",
+  "title": "Fix page offsets and page count",
+  "editable": [
+    "paginate.py"
+  ],
+  "timeout_s": 10
+}

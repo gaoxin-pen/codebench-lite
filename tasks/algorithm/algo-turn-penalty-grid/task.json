@@ -1,0 +1,10 @@
+{
+  "id": "algo-turn-penalty-grid",
+  "category": "algorithm",
+  "difficulty": "hard",
+  "title": "Grid route with turn penalties",
+  "editable": [
+    "route.py"
+  ],
+  "timeout_s": 10
+}

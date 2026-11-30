@@ -1,0 +1,8 @@
+{
+  "id": "feature-order-pricing",
+  "category": "feature",
+  "difficulty": "medium",
+  "title": "Quantity discounts and per-line tax in an order pricing engine",
+  "editable": ["pricing/engine.py", "pricing/receipt.py", "pricing/money.py"],
+  "timeout_s": 10
+}

@@ -1,0 +1,10 @@
+{
+  "id": "bugfix-ini-parser",
+  "category": "bugfix",
+  "difficulty": "medium",
+  "title": "Fix INI parsing of values, comments and repeated sections",
+  "editable": [
+    "iniparse.py"
+  ],
+  "timeout_s": 10
+}

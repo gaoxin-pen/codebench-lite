@@ -1,0 +1,10 @@
+{
+  "id": "bugfix-invoice-total",
+  "category": "bugfix",
+  "difficulty": "easy",
+  "title": "Fix invoice rounding, tax base and discount limit",
+  "editable": [
+    "invoice.py"
+  ],
+  "timeout_s": 10
+}

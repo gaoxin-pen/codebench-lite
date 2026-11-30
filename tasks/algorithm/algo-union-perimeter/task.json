@@ -1,0 +1,10 @@
+{
+  "id": "algo-union-perimeter",
+  "category": "algorithm",
+  "difficulty": "hard",
+  "title": "Area and perimeter of a rectangle union",
+  "editable": [
+    "perimeter.py"
+  ],
+  "timeout_s": 10
+}

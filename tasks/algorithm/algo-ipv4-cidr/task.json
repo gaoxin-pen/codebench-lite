@@ -1,0 +1,10 @@
+{
+  "id": "algo-ipv4-cidr",
+  "category": "algorithm",
+  "difficulty": "easy",
+  "title": "IPv4 parsing and CIDR membership",
+  "editable": [
+    "cidr.py"
+  ],
+  "timeout_s": 10
+}

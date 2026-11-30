@@ -1,0 +1,10 @@
+{
+  "id": "bugfix-inventory-reservations",
+  "category": "bugfix",
+  "difficulty": "hard",
+  "title": "Fix stock reservations, commit and atomic multi-line reserve",
+  "editable": [
+    "inventory.py"
+  ],
+  "timeout_s": 10
+}

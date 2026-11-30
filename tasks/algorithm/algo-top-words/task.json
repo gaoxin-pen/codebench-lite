@@ -1,0 +1,10 @@
+{
+  "id": "algo-top-words",
+  "category": "algorithm",
+  "difficulty": "easy",
+  "title": "Most frequent words",
+  "editable": [
+    "topwords.py"
+  ],
+  "timeout_s": 10
+}

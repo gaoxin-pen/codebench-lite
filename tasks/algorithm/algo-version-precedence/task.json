@@ -1,0 +1,8 @@
+{
+  "id": "algo-version-precedence",
+  "category": "algorithm",
+  "difficulty": "medium",
+  "title": "Sort version strings by precedence",
+  "editable": ["versions.py"],
+  "timeout_s": 10
+}

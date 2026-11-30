@@ -1,0 +1,11 @@
+{
+  "id": "bugfix-csv-report",
+  "category": "bugfix",
+  "difficulty": "hard",
+  "title": "Fix CSV parsing and category totals report",
+  "editable": [
+    "csvlite.py",
+    "report.py"
+  ],
+  "timeout_s": 10
+}

@@ -1,0 +1,8 @@
+{
+  "id": "feature-kv-transactions",
+  "category": "feature",
+  "difficulty": "hard",
+  "title": "Nested transactions with rollback in a key-value store",
+  "editable": ["kv/store.py", "kv/errors.py"],
+  "timeout_s": 10
+}

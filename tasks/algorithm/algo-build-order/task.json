@@ -1,0 +1,10 @@
+{
+  "id": "algo-build-order",
+  "category": "algorithm",
+  "difficulty": "medium",
+  "title": "Deterministic build order",
+  "editable": [
+    "buildorder.py"
+  ],
+  "timeout_s": 10
+}

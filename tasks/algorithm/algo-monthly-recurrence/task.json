@@ -1,0 +1,10 @@
+{
+  "id": "algo-monthly-recurrence",
+  "category": "algorithm",
+  "difficulty": "hard",
+  "title": "Monthly nth-weekday recurrence",
+  "editable": [
+    "recur.py"
+  ],
+  "timeout_s": 10
+}

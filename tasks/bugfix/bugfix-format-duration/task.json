@@ -1,0 +1,10 @@
+{
+  "id": "bugfix-format-duration",
+  "category": "bugfix",
+  "difficulty": "easy",
+  "title": "Fix duration formatting",
+  "editable": [
+    "duration.py"
+  ],
+  "timeout_s": 10
+}

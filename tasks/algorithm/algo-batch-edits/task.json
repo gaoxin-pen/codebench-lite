@@ -1,0 +1,10 @@
+{
+  "id": "algo-batch-edits",
+  "category": "algorithm",
+  "difficulty": "hard",
+  "title": "Apply simultaneous text edits",
+  "editable": [
+    "edits.py"
+  ],
+  "timeout_s": 10
+}

@@ -1,0 +1,8 @@
+{
+  "id": "feature-job-retry",
+  "category": "feature",
+  "difficulty": "medium",
+  "title": "Retries with exponential backoff and cancel in a job scheduler",
+  "editable": ["jobsched/jobs.py", "jobsched/scheduler.py"],
+  "timeout_s": 10
+}

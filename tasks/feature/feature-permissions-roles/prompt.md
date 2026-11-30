@@ -1,0 +1,8 @@
+The `perm` package is a small role-based permission model: roles are granted permission strings such as `"doc:read"`, users are assigned roles. Extend it. Existing behaviour must keep working.
+
+1. **Inheritance.** `policy.inherit(role, parent)` makes `role` inherit everything `parent` has, transitively (allows, denies and wildcards). Unknown roles are created implicitly. Repeating the same call is harmless. If the call would make a role inherit from itself, directly or through a chain, raise the new `CycleError` (subclass of `PermError`, defined in `perm/errors.py`, importable as `from perm import CycleError`) and leave the policy unchanged.
+2. **Effective roles.** `policy.effective_roles(user)` returns a sorted list of the user's directly assigned roles plus every role they inherit from. An unknown user gets `[]`.
+3. **Wildcards.** In `allow` and `deny` the pattern `"*"` matches every permission, and a pattern of the form `"<prefix>:*"` matches every permission that starts with `"<prefix>:"` (so `"doc:*"` matches `"doc:read"` and `"doc:meta:edit"` but not `"docs:read"` and not `"doc"`). Any other pattern, including one with `*` elsewhere, only matches itself exactly. Implement this in `matches(pattern, permission)` in `perm/matching.py`.
+4. **Deny.** `policy.deny(role, pattern)` records a denial. `policy.can(user, permission)` is `True` only if some effective role of the user has a matching allow pattern **and** no effective role has a matching deny pattern. A deny always wins over an allow, whichever role (own or inherited) it comes from.
+
+`can` for an unknown user or permission is `False`; `allow`, `deny`, `assign` and `inherit` return `None`. Inheritance edges added later apply to users assigned earlier.

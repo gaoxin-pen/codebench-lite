@@ -1,0 +1,10 @@
+{
+  "id": "algo-flatten-paths",
+  "category": "algorithm",
+  "difficulty": "medium",
+  "title": "Flatten and unflatten nested data",
+  "editable": [
+    "flatten.py"
+  ],
+  "timeout_s": 10
+}

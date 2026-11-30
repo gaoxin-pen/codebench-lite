@@ -1,0 +1,10 @@
+{
+  "id": "bugfix-wrap-text",
+  "category": "bugfix",
+  "difficulty": "easy",
+  "title": "Fix off-by-one and empty input in word wrap",
+  "editable": [
+    "wrap.py"
+  ],
+  "timeout_s": 10
+}

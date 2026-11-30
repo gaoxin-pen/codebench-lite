@@ -1,0 +1,8 @@
+{
+  "id": "feature-editor-undo",
+  "category": "feature",
+  "difficulty": "hard",
+  "title": "Undo, redo and edit groups for a text document",
+  "editable": ["doc/document.py", "doc/commands.py", "doc/errors.py"],
+  "timeout_s": 10
+}

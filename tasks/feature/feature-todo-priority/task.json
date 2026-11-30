@@ -1,0 +1,8 @@
+{
+  "id": "feature-todo-priority",
+  "category": "feature",
+  "difficulty": "easy",
+  "title": "Add priorities to a todo store",
+  "editable": ["todo/models.py", "todo/store.py", "todo/render.py"],
+  "timeout_s": 10
+}

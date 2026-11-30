@@ -1,0 +1,8 @@
+{
+  "id": "bugfix-moving-average",
+  "category": "bugfix",
+  "difficulty": "easy",
+  "title": "Fix the moving average helper",
+  "editable": ["stats.py"],
+  "timeout_s": 10
+}

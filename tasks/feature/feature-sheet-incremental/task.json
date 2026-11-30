@@ -1,0 +1,8 @@
+{
+  "id": "feature-sheet-incremental",
+  "category": "feature",
+  "difficulty": "hard",
+  "title": "Incremental recomputation and eager cycle detection in a spreadsheet",
+  "editable": ["sheet/sheet.py", "sheet/errors.py", "sheet/formula.py"],
+  "timeout_s": 10
+}

@@ -1,0 +1,10 @@
+{
+  "id": "bugfix-retry-backoff",
+  "category": "bugfix",
+  "difficulty": "medium",
+  "title": "Fix retry backoff, final sleep and swallowed error",
+  "editable": [
+    "retry.py"
+  ],
+  "timeout_s": 10
+}

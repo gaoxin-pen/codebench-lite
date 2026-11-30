@@ -1,0 +1,10 @@
+{
+  "id": "algo-expr-eval",
+  "category": "algorithm",
+  "difficulty": "medium",
+  "title": "Integer expression evaluator",
+  "editable": [
+    "calc.py"
+  ],
+  "timeout_s": 10
+}

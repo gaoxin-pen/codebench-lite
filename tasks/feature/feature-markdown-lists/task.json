@@ -1,0 +1,8 @@
+{
+  "id": "feature-markdown-lists",
+  "category": "feature",
+  "difficulty": "medium",
+  "title": "Nested bullet and numbered lists in a markdown-ish renderer",
+  "editable": ["mdr/blocks.py", "mdr/render.py", "mdr/inline.py"],
+  "timeout_s": 10
+}

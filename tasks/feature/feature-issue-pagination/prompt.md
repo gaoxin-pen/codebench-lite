@@ -1,0 +1,12 @@
+The `tracker` package stores issues. Add cursor-based pagination to `IssueStore`. Existing behaviour must keep working.
+
+**Ordering.** Issues are ordered by `priority` descending (higher first), ties broken by `id` ascending. This order defines the *position* of an issue: `(−priority, id)`.
+
+**API.** `store.page(limit, cursor=None, direction="forward", status=None)` returns a `Page` (see `tracker/pagination.py`) with attributes `items` (list of `Issue`), `next_cursor` and `prev_cursor` (strings or `None`).
+- `limit` must be an `int` from 1 to 100 (bool is not accepted), otherwise `ValueError`. `direction` must be `"forward"` or `"backward"`, otherwise `ValueError`. `status`, if given, restricts the listing to issues with that status; the filter applies before anything else.
+- A cursor is an opaque string that encodes a position `(priority, id)`. It does **not** depend on the issue still existing or keeping that priority: all cursor logic is purely positional.
+- `direction="forward"`: with `cursor=None` the first `limit` issues; otherwise the first `limit` issues whose position is strictly after the cursor's position.
+- `direction="backward"`: the last `limit` issues whose position is strictly before the cursor's position, or, with `cursor=None`, the last `limit` issues of the whole listing. The items are always returned in the normal order (not reversed).
+- `next_cursor` is a cursor for the position of the page's last item if at least one issue (matching the filter) comes after that item, else `None`. `prev_cursor` is a cursor for the position of the page's first item if at least one issue comes before it, else `None`. A page with no items has both set to `None`.
+- So `page(n, cursor=p.next_cursor)` continues a forward walk, and `page(n, cursor=p.prev_cursor, direction="backward")` goes back one page, even if issues were added, deleted, or had their priority changed in between.
+- A cursor that is not a string produced by this package's cursor encoder (any malformed value, including `""` and non-strings) raises the new `InvalidCursor`, a subclass of `ValueError`, defined in `tracker/errors.py` and importable from `tracker`. Implement `encode_cursor(priority, id)` and `decode_cursor(text)` in `tracker/pagination.py` (`decode_cursor` returns the `(priority, id)` tuple and raises `InvalidCursor` for anything it did not produce, e.g. wrong type, bad encoding, wrong number of fields or non-integers).

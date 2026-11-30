@@ -1,0 +1,10 @@
+{
+  "id": "bugfix-tag-records",
+  "category": "bugfix",
+  "difficulty": "easy",
+  "title": "Fix shared and unnormalised tag lists",
+  "editable": [
+    "tags.py"
+  ],
+  "timeout_s": 10
+}

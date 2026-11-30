@@ -1,0 +1,10 @@
+{
+  "id": "algo-free-slots",
+  "category": "algorithm",
+  "difficulty": "medium",
+  "title": "Common free time windows",
+  "editable": [
+    "slots.py"
+  ],
+  "timeout_s": 10
+}

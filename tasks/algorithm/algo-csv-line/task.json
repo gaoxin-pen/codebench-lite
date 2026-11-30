@@ -1,0 +1,10 @@
+{
+  "id": "algo-csv-line",
+  "category": "algorithm",
+  "difficulty": "easy",
+  "title": "Parse one CSV line",
+  "editable": [
+    "csvline.py"
+  ],
+  "timeout_s": 10
+}

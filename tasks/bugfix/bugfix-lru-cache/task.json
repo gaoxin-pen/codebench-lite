@@ -1,0 +1,10 @@
+{
+  "id": "bugfix-lru-cache",
+  "category": "bugfix",
+  "difficulty": "medium",
+  "title": "Fix LRU recency and falsy values",
+  "editable": [
+    "lru.py"
+  ],
+  "timeout_s": 10
+}

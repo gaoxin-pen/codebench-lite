@@ -1,0 +1,10 @@
+{
+  "id": "algo-rect-geometry",
+  "category": "algorithm",
+  "difficulty": "easy",
+  "title": "Integer rectangle helpers",
+  "editable": [
+    "rects.py"
+  ],
+  "timeout_s": 10
+}

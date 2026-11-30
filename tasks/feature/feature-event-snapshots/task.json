@@ -1,0 +1,8 @@
+{
+  "id": "feature-event-snapshots",
+  "category": "feature",
+  "difficulty": "hard",
+  "title": "Snapshots for an event-sourced repository",
+  "editable": ["es/store.py", "es/repository.py", "es/errors.py"],
+  "timeout_s": 10
+}

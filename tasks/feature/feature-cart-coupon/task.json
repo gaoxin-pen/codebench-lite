@@ -1,0 +1,8 @@
+{
+  "id": "feature-cart-coupon",
+  "category": "feature",
+  "difficulty": "easy",
+  "title": "Add coupons to a shopping cart",
+  "editable": ["shop/cart.py", "shop/errors.py"],
+  "timeout_s": 10
+}

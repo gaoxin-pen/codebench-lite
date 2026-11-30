@@ -1,0 +1,10 @@
+{
+  "id": "bugfix-allocate-cents",
+  "category": "bugfix",
+  "difficulty": "hard",
+  "title": "Fix proportional cent allocation",
+  "editable": [
+    "allocate.py"
+  ],
+  "timeout_s": 10
+}

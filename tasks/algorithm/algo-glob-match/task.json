@@ -1,0 +1,10 @@
+{
+  "id": "algo-glob-match",
+  "category": "algorithm",
+  "difficulty": "hard",
+  "title": "Path glob matcher",
+  "editable": [
+    "globmatch.py"
+  ],
+  "timeout_s": 10
+}

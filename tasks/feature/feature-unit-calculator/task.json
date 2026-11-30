@@ -1,0 +1,8 @@
+{
+  "id": "feature-unit-calculator",
+  "category": "feature",
+  "difficulty": "medium",
+  "title": "Multiplication, parentheses and `in` conversion in a unit-aware calculator",
+  "editable": ["units/calc.py", "units/quantity.py", "units/errors.py"],
+  "timeout_s": 10
+}

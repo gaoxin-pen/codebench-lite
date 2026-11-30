@@ -1,0 +1,10 @@
+{
+  "id": "algo-word-wrap",
+  "category": "algorithm",
+  "difficulty": "easy",
+  "title": "Greedy word wrap",
+  "editable": [
+    "wrap.py"
+  ],
+  "timeout_s": 10
+}

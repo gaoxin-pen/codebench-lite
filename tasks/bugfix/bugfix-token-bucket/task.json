@@ -1,0 +1,10 @@
+{
+  "id": "bugfix-token-bucket",
+  "category": "bugfix",
+  "difficulty": "medium",
+  "title": "Fix token bucket refill and shared limiter state",
+  "editable": [
+    "limiter.py"
+  ],
+  "timeout_s": 10
+}

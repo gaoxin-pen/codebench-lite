@@ -1,0 +1,11 @@
+{
+  "id": "bugfix-layered-config",
+  "category": "bugfix",
+  "difficulty": "hard",
+  "title": "Fix layered config caching and merging",
+  "editable": [
+    "merge.py",
+    "config.py"
+  ],
+  "timeout_s": 10
+}

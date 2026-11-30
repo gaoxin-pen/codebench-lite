@@ -1,0 +1,25 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+      - name: Pull sandbox image
+        run: docker pull python:3.11-slim
+      - name: Harness unit tests
+        run: python -m unittest discover -s tests -v
+      - name: Task self-check (reference passes, starter fails, inside the Docker sandbox)
+        run: python -m codebench selfcheck --sandbox docker

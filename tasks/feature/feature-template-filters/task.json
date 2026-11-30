@@ -1,0 +1,8 @@
+{
+  "id": "feature-template-filters",
+  "category": "feature",
+  "difficulty": "easy",
+  "title": "Filters and defaults in a tiny template engine",
+  "editable": ["tmpl/engine.py", "tmpl/filters.py", "tmpl/errors.py"],
+  "timeout_s": 10
+}

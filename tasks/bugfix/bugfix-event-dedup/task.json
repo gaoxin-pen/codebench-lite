@@ -1,0 +1,10 @@
+{
+  "id": "bugfix-event-dedup",
+  "category": "bugfix",
+  "difficulty": "medium",
+  "title": "Fix event deduplication window and input mutation",
+  "editable": [
+    "dedup.py"
+  ],
+  "timeout_s": 10
+}

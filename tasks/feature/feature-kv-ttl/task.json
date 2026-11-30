@@ -1,0 +1,8 @@
+{
+  "id": "feature-kv-ttl",
+  "category": "feature",
+  "difficulty": "easy",
+  "title": "Expiring keys in a key-value store",
+  "editable": ["kvs/store.py", "kvs/clock.py"],
+  "timeout_s": 10
+}

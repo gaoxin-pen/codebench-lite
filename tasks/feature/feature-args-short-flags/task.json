@@ -1,0 +1,8 @@
+{
+  "id": "feature-args-short-flags",
+  "category": "feature",
+  "difficulty": "easy",
+  "title": "Short flags and grouping in an argument parser",
+  "editable": ["cli/parser.py", "cli/errors.py"],
+  "timeout_s": 10
+}

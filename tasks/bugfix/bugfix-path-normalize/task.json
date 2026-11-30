@@ -1,0 +1,10 @@
+{
+  "id": "bugfix-path-normalize",
+  "category": "bugfix",
+  "difficulty": "medium",
+  "title": "Fix path normalisation edge cases",
+  "editable": [
+    "pathnorm.py"
+  ],
+  "timeout_s": 10
+}

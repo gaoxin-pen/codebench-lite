@@ -1,0 +1,10 @@
+{
+  "id": "algo-ttl-cache",
+  "category": "algorithm",
+  "difficulty": "medium",
+  "title": "LRU cache with expiry",
+  "editable": [
+    "ttlcache.py"
+  ],
+  "timeout_s": 10
+}

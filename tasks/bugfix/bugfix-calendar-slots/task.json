@@ -1,0 +1,10 @@
+{
+  "id": "bugfix-calendar-slots",
+  "category": "bugfix",
+  "difficulty": "hard",
+  "title": "Fix booking conflicts, ids and free slots",
+  "editable": [
+    "bookings.py"
+  ],
+  "timeout_s": 10
+}

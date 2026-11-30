@@ -1,0 +1,10 @@
+{
+  "id": "algo-cents-format",
+  "category": "algorithm",
+  "difficulty": "easy",
+  "title": "Format and split money in cents",
+  "editable": [
+    "money.py"
+  ],
+  "timeout_s": 10
+}

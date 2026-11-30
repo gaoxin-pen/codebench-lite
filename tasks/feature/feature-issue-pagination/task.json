@@ -1,0 +1,8 @@
+{
+  "id": "feature-issue-pagination",
+  "category": "feature",
+  "difficulty": "hard",
+  "title": "Bidirectional cursor pagination for an issue tracker",
+  "editable": ["tracker/store.py", "tracker/pagination.py", "tracker/errors.py"],
+  "timeout_s": 10
+}
