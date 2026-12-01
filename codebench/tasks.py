@@ -17,7 +17,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 CATEGORIES = ("algorithm", "bugfix", "feature")
-DIFFICULTIES = ("easy", "medium", "hard")
+DIFFICULTIES = ("easy", "medium", "hard", "expert")
 REQUIRED_KEYS = ("id", "category", "difficulty", "title", "editable", "timeout_s")
 
 

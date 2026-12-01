@@ -1,0 +1,19 @@
+{
+  "id": "feature-query-null-left-join",
+  "category": "feature",
+  "difficulty": "expert",
+  "title": "NULL semantics and LEFT JOIN in a mini SQL engine",
+  "editable": [
+    "minisql/__init__.py",
+    "minisql/ast.py",
+    "minisql/catalog.py",
+    "minisql/errors.py",
+    "minisql/evaluator.py",
+    "minisql/executor.py",
+    "minisql/format.py",
+    "minisql/parser.py",
+    "minisql/planner.py",
+    "minisql/tokens.py"
+  ],
+  "timeout_s": 20
+}

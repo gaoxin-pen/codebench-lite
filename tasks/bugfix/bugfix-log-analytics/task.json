@@ -1,0 +1,15 @@
+{
+  "id": "bugfix-log-analytics",
+  "category": "bugfix",
+  "difficulty": "expert",
+  "title": "Fix windows, pagination, percentiles and one-shot iterators in a log analytics library",
+  "editable": [
+    "logstats/parse.py",
+    "logstats/windows.py",
+    "logstats/paginate.py",
+    "logstats/stats.py",
+    "logstats/stream.py",
+    "logstats/report.py"
+  ],
+  "timeout_s": 20
+}

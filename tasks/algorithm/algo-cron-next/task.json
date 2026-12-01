@@ -1,0 +1,10 @@
+{
+  "id": "algo-cron-next",
+  "category": "algorithm",
+  "difficulty": "expert",
+  "title": "Next cron fire time",
+  "editable": [
+    "cronnext.py"
+  ],
+  "timeout_s": 40
+}

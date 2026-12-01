@@ -7,7 +7,7 @@ import json
 from collections import defaultdict
 from pathlib import Path
 
-from .tasks import CATEGORIES, DIFFICULTIES, load_tasks
+from .tasks import CATEGORIES, DIFFICULTIES, load_tasks, taskset_digest
 
 STATUS_CLASS = {"pass": "ok", "fail": "bad", "error": "warn", "timeout": "warn", "no_code": "warn", "api_error": "muted"}
 
@@ -145,7 +145,8 @@ def _run_page(run, task_titles):
             f"{_esc(r['task_id'])} <span class=\"meta\">{_esc(title)}</span></summary>{''.join(body)}</details>"
         )
     sub = (f"model <b>{_esc(meta.get('model'))}</b> · provider {_esc(meta.get('provider'))} · "
-           f"temperature {_esc(meta.get('temperature'))} · sandbox {_esc(meta.get('sandbox'))} · "
+           f"temperature {_esc(meta.get('temperature'))} · max tokens {_esc(meta.get('max_tokens', '–'))} · "
+           f"sandbox {_esc(meta.get('sandbox'))} · "
            f"task set {_esc(meta.get('taskset_digest'))} · started {_esc(meta.get('started_utc'))}")
     body = (f"<p><a href=\"index.html\">← all runs</a></p><h1>{_esc(meta['run_id'])}</h1><p class=\"sub\">{sub}</p>"
             f"<div class=\"cards\">{card_html}</div><h2>By category and difficulty</h2>{_matrix(records)}"
@@ -163,23 +164,31 @@ def build_site(results_dir: Path, out_dir: Path, tasks_dir: Path) -> Path:
     for run in runs:
         (out_dir / f"run-{run['meta']['run_id']}.html").write_text(_run_page(run, task_titles), encoding="utf-8")
 
+    # Only complete runs on the current task set are ranked; older runs stay listed under "All runs".
+    current = taskset_digest(tasks)
     latest = {}
     for run in runs:
-        latest.setdefault(run["meta"]["model"], run)
+        if run["meta"].get("taskset_digest") == current and len(run["records"]) == len(tasks):
+            latest.setdefault(run["meta"]["model"], run)
     board = []
     for model, run in sorted(latest.items(), key=lambda kv: -(_rate(kv[1]["records"]) or 0)):
         recs = run["records"]
         by_cat = "".join(f"<td class=\"num\">{_fmt_rate(_rate([r for r in recs if r['category'] == c]))}</td>" for c in CATEGORIES)
+        expert = _fmt_rate(_rate([r for r in recs if r["difficulty"] == "expert"]))
         rate = _rate(recs) or 0.0
+        tokens = sum((r.get("completion_tokens") or 0) for r in recs)
+        cutoffs = sum(r.get("finish_reason") == "length" for r in recs)
         board.append(
             f"<tr><td><a href=\"run-{_esc(run['meta']['run_id'])}.html\">{_esc(model)}</a></td>"
             f"<td class=\"num\"><span class=\"bar\" style=\"width:{rate * 80:.0f}px\"></span>{rate * 100:.1f}%</td>{by_cat}"
-            f"<td class=\"num\">{len(recs)}</td></tr>"
+            f"<td class=\"num\">{expert}</td><td class=\"num\">{tokens:,}</td><td class=\"num\">{cutoffs}</td>"
+            f"<td class=\"num\">{_esc(run['meta'].get('max_tokens', '–'))}</td></tr>"
         )
+    current_tag = " <span class=\"muted\">(current)</span>"
     all_runs = "".join(
         f"<tr><td><a href=\"run-{_esc(r['meta']['run_id'])}.html\">{_esc(r['meta']['run_id'])}</a></td>"
         f"<td>{_esc(r['meta'].get('model'))}</td><td class=\"num\">{_fmt_rate(_rate(r['records']), len(r['records']))}</td>"
-        f"<td>{_esc(r['meta'].get('taskset_digest'))}</td></tr>"
+        f"<td>{_esc(r['meta'].get('taskset_digest'))}{current_tag if r['meta'].get('taskset_digest') == current else ''}</td></tr>"
         for r in runs
     )
     counts = defaultdict(int)
@@ -196,8 +205,12 @@ def build_site(results_dir: Path, out_dir: Path, tasks_dir: Path) -> Path:
         "<h1>codebench-lite</h1>"
         f"<p class=\"sub\">{len(tasks)} original Python coding tasks with hidden tests. Model answers run in a "
         "network-isolated sandbox; a task passes only when every hidden test passes.</p>"
-        f"<h2>Leaderboard (latest run per model)</h2><div class=\"table-wrap\"><table><tr><th>model</th>"
-        f"<th class=\"num\">pass@1</th>{cat_head}<th class=\"num\">tasks</th></tr>{''.join(board) or '<tr><td colspan=6 class=muted>no runs yet</td></tr>'}</table></div>"
+        f"<h2>Leaderboard (latest full run per model on the current task set)</h2><div class=\"table-wrap\"><table><tr><th>model</th>"
+        f"<th class=\"num\">pass@1</th>{cat_head}<th class=\"num\">expert</th><th class=\"num\">output tokens</th>"
+        f"<th class=\"num\">hit token cap</th><th class=\"num\">max tokens</th></tr>"
+        f"{''.join(board) or '<tr><td colspan=9 class=muted>no full run on the current task set yet</td></tr>'}</table></div>"
+        "<p class=\"sub\">\"hit token cap\" counts tasks where the model used its whole output budget (mostly on reasoning) "
+        "before finishing an answer; those count as failures.</p>"
         f"<h2>Task set</h2><div class=\"table-wrap\"><table><tr><th>category</th>{diff_head}<th class=\"num\">total</th></tr>{task_rows}</table></div>"
         f"<h2>All runs</h2><div class=\"table-wrap\"><table><tr><th>run</th><th>model</th><th class=\"num\">pass@1</th><th>task set</th></tr>{all_runs}</table></div>"
     )

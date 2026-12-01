@@ -1,0 +1,15 @@
+{
+  "id": "bugfix-mini-template-engine",
+  "category": "bugfix",
+  "difficulty": "expert",
+  "title": "Fix scoping, escaping, caching and conditions in a mini template engine",
+  "editable": [
+    "tpl/lexer.py",
+    "tpl/context.py",
+    "tpl/filters.py",
+    "tpl/engine.py",
+    "tpl/expr.py",
+    "tpl/nodes.py"
+  ],
+  "timeout_s": 20
+}

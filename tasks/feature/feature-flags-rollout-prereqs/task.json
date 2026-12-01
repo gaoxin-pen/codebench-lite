@@ -1,0 +1,19 @@
+{
+  "id": "feature-flags-rollout-prereqs",
+  "category": "feature",
+  "difficulty": "expert",
+  "title": "Percentage rollouts and prerequisite flags in a feature-flag service",
+  "editable": [
+    "flagsvc/__init__.py",
+    "flagsvc/audit.py",
+    "flagsvc/conditions.py",
+    "flagsvc/config.py",
+    "flagsvc/context.py",
+    "flagsvc/diff.py",
+    "flagsvc/errors.py",
+    "flagsvc/evaluator.py",
+    "flagsvc/explain.py",
+    "flagsvc/service.py"
+  ],
+  "timeout_s": 20
+}

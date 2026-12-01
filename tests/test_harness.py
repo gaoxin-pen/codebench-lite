@@ -6,7 +6,7 @@ from pathlib import Path
 from codebench.evaluate import parse_unittest
 from codebench.prompting import extract_files
 from codebench.report import build_site
-from codebench.tasks import load_tasks, validate_task
+from codebench.tasks import load_tasks, taskset_digest, validate_task
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -72,14 +72,20 @@ class ReportTest(unittest.TestCase):
     def test_build_site_with_one_run(self):
         tasks = load_tasks(ROOT / "tasks")
         with tempfile.TemporaryDirectory() as tmp:
-            run_dir = Path(tmp) / "results" / "r1"
-            run_dir.mkdir(parents=True)
-            (run_dir / "meta.json").write_text(json.dumps({"run_id": "r1", "model": "m", "started_utc": "2026-01-01T00:00:00Z"}))
             recs = [{"task_id": t.id, "category": t.category, "difficulty": t.difficulty, "status": "pass",
                      "tests_total": 3, "tests_passed": 3, "response": "<script>x</script>"} for t in tasks]
-            (run_dir / "results.jsonl").write_text("\n".join(json.dumps(r) for r in recs))
-            index = build_site(Path(tmp) / "results", Path(tmp) / "site", ROOT / "tasks")
-            self.assertIn("100.0%", index.read_text())
+            for run_id, model, digest in [("r1", "m", taskset_digest(tasks)), ("r0", "old-model", "0000000000000000")]:
+                run_dir = Path(tmp) / "results" / run_id
+                run_dir.mkdir(parents=True)
+                (run_dir / "meta.json").write_text(json.dumps(
+                    {"run_id": run_id, "model": model, "taskset_digest": digest, "started_utc": "2026-01-01T00:00:00Z"}))
+                (run_dir / "results.jsonl").write_text("\n".join(json.dumps(r) for r in recs))
+            index = build_site(Path(tmp) / "results", Path(tmp) / "site", ROOT / "tasks").read_text()
+            board = index.split("<h2>Task set</h2>")[0]
+            self.assertIn("100.0%", board)
+            self.assertIn("run-r1.html", board)
+            self.assertNotIn("old-model", board)  # a run on another task set is listed, not ranked
+            self.assertIn("old-model", index)
             run_page = (Path(tmp) / "site" / "run-r1.html").read_text()
             self.assertNotIn("<script>x</script>", run_page)
             self.assertIn("&lt;script&gt;", run_page)

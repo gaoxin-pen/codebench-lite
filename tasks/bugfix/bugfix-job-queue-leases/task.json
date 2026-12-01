@@ -1,0 +1,12 @@
+{
+  "id": "bugfix-job-queue-leases",
+  "category": "bugfix",
+  "difficulty": "expert",
+  "title": "Fix scheduling, lease expiry, backoff and dependency failures in a job queue",
+  "editable": [
+    "jobq/ready.py",
+    "jobq/queue.py",
+    "jobq/retry.py"
+  ],
+  "timeout_s": 20
+}

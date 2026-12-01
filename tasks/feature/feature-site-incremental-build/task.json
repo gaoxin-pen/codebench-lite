@@ -1,0 +1,17 @@
+{
+  "id": "feature-site-incremental-build",
+  "category": "feature",
+  "difficulty": "expert",
+  "title": "Incremental rebuilds with dependency tracking in a static site generator",
+  "editable": [
+    "sitegen/__init__.py",
+    "sitegen/build.py",
+    "sitegen/errors.py",
+    "sitegen/frontmatter.py",
+    "sitegen/markdown.py",
+    "sitegen/pages.py",
+    "sitegen/site.py",
+    "sitegen/template.py"
+  ],
+  "timeout_s": 30
+}

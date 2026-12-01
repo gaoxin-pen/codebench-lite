@@ -1,0 +1,10 @@
+{
+  "id": "algo-worker-schedule",
+  "category": "algorithm",
+  "difficulty": "expert",
+  "title": "Dependency scheduler with workers and locks",
+  "editable": [
+    "scheduler.py"
+  ],
+  "timeout_s": 30
+}

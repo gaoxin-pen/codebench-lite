@@ -1,0 +1,10 @@
+{
+  "id": "algo-quota-allocate",
+  "category": "algorithm",
+  "difficulty": "expert",
+  "title": "Exact weighted quota allocation",
+  "editable": [
+    "quota.py"
+  ],
+  "timeout_s": 30
+}

@@ -1,0 +1,12 @@
+{
+  "id": "bugfix-subscription-billing",
+  "category": "bugfix",
+  "difficulty": "expert",
+  "title": "Fix wrong cents and dates in subscription billing",
+  "editable": [
+    "billing/dates.py",
+    "billing/money.py",
+    "billing/subscription.py"
+  ],
+  "timeout_s": 20
+}

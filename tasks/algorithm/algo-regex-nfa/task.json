@@ -1,0 +1,10 @@
+{
+  "id": "algo-regex-nfa",
+  "category": "algorithm",
+  "difficulty": "expert",
+  "title": "Linear-time regex full match",
+  "editable": [
+    "regexlite.py"
+  ],
+  "timeout_s": 30
+}

@@ -1,0 +1,16 @@
+{
+  "id": "feature-tracker-dependencies",
+  "category": "feature",
+  "difficulty": "expert",
+  "title": "Task dependencies with undo and a versioned file format",
+  "editable": [
+    "tracker/__init__.py",
+    "tracker/commands.py",
+    "tracker/errors.py",
+    "tracker/model.py",
+    "tracker/render.py",
+    "tracker/storage.py",
+    "tracker/tracker.py"
+  ],
+  "timeout_s": 20
+}
