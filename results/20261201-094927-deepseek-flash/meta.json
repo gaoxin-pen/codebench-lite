@@ -1,0 +1,13 @@
+{
+  "run_id": "20261201-094927-deepseek-flash",
+  "model": "deepseek-flash",
+  "provider": "deepseek",
+  "temperature": 0.0,
+  "max_tokens": 32768,
+  "sandbox": "docker",
+  "harness_version": "0.1.0",
+  "taskset_digest": "29e2770927ccf1b6",
+  "task_count": 62,
+  "started_utc": "2026-12-01T09:49:27Z",
+  "finished_utc": "2026-12-01T10:09:45Z"
+}
