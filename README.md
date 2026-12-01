@@ -32,7 +32,7 @@ Python 3.9+ and the standard library only. Docker is needed for the real sandbox
 python -m codebench list                              # show tasks
 python -m codebench selfcheck --sandbox docker        # validate every task
 export DEEPSEEK_API_KEY=...
-python -m codebench run --provider deepseek --model deepseek-chat --sandbox docker
+python -m codebench run --provider deepseek --model deepseek-flash --sandbox docker
 python -m codebench report                            # writes site/index.html
 ```
 
@@ -42,7 +42,7 @@ Any OpenAI-compatible endpoint works:
 python -m codebench run --provider custom --base-url http://localhost:8000/v1 --key-env MY_KEY --model my-model
 ```
 
-Useful flags: `--only <ids|category|difficulty>...` to run a subset, `--jobs N` for parallel requests, `--run-id` to name a run.
+Useful flags: `--only <ids|category|difficulty>...` to run a subset, `--jobs N` for parallel requests, `--run-id` to name a run, `--max-tokens` (default 32768, because reasoning models count their thinking tokens against it).
 
 ## Task format
 

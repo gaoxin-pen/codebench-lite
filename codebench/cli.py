@@ -77,6 +77,7 @@ def cmd_run(args):
         "model": args.model,
         "provider": args.provider,
         "temperature": args.temperature,
+        "max_tokens": args.max_tokens,
         "sandbox": sandbox.name,
         "harness_version": __version__,
         "taskset_digest": taskset_digest(tasks),
@@ -153,7 +154,7 @@ def main(argv=None):
     p.add_argument("--key-env")
     p.add_argument("--env-file", default=DEFAULT_ENV_FILE)
     p.add_argument("--temperature", type=float, default=0.0)
-    p.add_argument("--max-tokens", type=int, default=8192)
+    p.add_argument("--max-tokens", type=int, default=32768)
     p.add_argument("--jobs", type=int, default=4)
     p.add_argument("--only", nargs="*")
     p.add_argument("--sandbox", default="auto", choices=["auto", "docker", "macos"])

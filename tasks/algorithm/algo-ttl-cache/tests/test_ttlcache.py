@@ -75,13 +75,15 @@ class TTLCacheTest(unittest.TestCase):
         c = TTLCache(5)
         c.put("a", 1, 0, 5)
         c.put("b", 2, 0, 10)
-        self.assertEqual(c.size(4), 2)
-        self.assertEqual(c.size(5), 1)
-        self.assertEqual(c.size(10), 0)
-        self.assertTrue(c.delete("b", 3))
-        self.assertFalse(c.delete("b", 3))
-        self.assertFalse(c.delete("a", 7))
-        self.assertEqual(c.size(3), 0)
+        c.put("c", 3, 0, 20)
+        self.assertEqual(c.size(4), 3)
+        self.assertEqual(c.size(5), 2)  # a expires at 5
+        self.assertTrue(c.delete("b", 6))
+        self.assertFalse(c.delete("b", 6))
+        self.assertEqual(c.size(6), 1)
+        self.assertFalse(c.delete("a", 7))  # expired entries give False
+        self.assertEqual(c.size(19), 1)
+        self.assertEqual(c.size(20), 0)
 
     def test_falsy_values_stored(self):
         c = TTLCache(2)

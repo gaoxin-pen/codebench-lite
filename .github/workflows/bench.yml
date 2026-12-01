@@ -6,7 +6,7 @@ on:
       model:
         description: Model id
         required: true
-        default: deepseek-chat
+        default: deepseek-flash
       provider:
         description: Provider (deepseek, openai, openrouter)
         required: true

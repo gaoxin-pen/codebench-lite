@@ -31,7 +31,7 @@ def load_env_file(path) -> None:
 
 
 class ChatClient:
-    def __init__(self, base_url, api_key, model, temperature=0.0, max_tokens=8192, timeout_s=300, retries=4):
+    def __init__(self, base_url, api_key, model, temperature=0.0, max_tokens=32768, timeout_s=300, retries=4):
         if not api_key:
             raise ValueError("missing API key")
         self.base_url = base_url.rstrip("/")
