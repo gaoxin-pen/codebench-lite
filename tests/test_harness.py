@@ -4,6 +4,7 @@ import unittest
 from pathlib import Path
 
 from codebench.evaluate import parse_unittest
+from codebench.llm import StreamError, read_stream
 from codebench.prompting import extract_files
 from codebench.report import build_site
 from codebench.tasks import load_tasks, taskset_digest, validate_task
@@ -66,6 +67,35 @@ class TasksTest(unittest.TestCase):
         for t in tasks:
             with self.subTest(task=t.id):
                 self.assertEqual(validate_task(t), [])
+
+
+class StreamTest(unittest.TestCase):
+    def _event(self, obj):
+        return ("data: " + json.dumps(obj) + "\n").encode()
+
+    def test_collects_content_and_usage(self):
+        lines = [
+            b": keep-alive\n", b"\n",
+            self._event({"model": "m1", "choices": [{"delta": {"reasoning_content": "thinking"}, "finish_reason": None}]}),
+            self._event({"model": "m1", "choices": [{"delta": {"content": "### FILE: a.py\n"}, "finish_reason": None}]}),
+            self._event({"model": "m1", "choices": [{"delta": {"content": "x = 1"}, "finish_reason": "stop"}]}),
+            self._event({"model": "m1", "choices": [], "usage": {"prompt_tokens": 5, "completion_tokens": 9}}),
+            b"data: [DONE]\n",
+        ]
+        out = read_stream(lines)
+        self.assertEqual(out["text"], "### FILE: a.py\nx = 1")
+        self.assertEqual(out["finish_reason"], "stop")
+        self.assertEqual(out["usage"]["completion_tokens"], 9)
+        self.assertEqual(out["model"], "m1")
+
+    def test_truncated_stream_is_a_connection_error(self):
+        lines = [self._event({"choices": [{"delta": {"content": "partial"}, "finish_reason": None}]})]
+        with self.assertRaises(ConnectionError):
+            read_stream(lines)
+
+    def test_error_event(self):
+        with self.assertRaises(StreamError):
+            read_stream([self._event({"error": {"message": "overloaded"}})])
 
 
 class ReportTest(unittest.TestCase):
